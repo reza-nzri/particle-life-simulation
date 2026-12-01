@@ -28,51 +28,56 @@ flowchart TD
 
 Das folgende UML-Diagramm zeigt die Komponenten der Anwendung und ihre Abhängigkeiten.
 
-```mermaid
 classDiagram
-    direction LR
+    direction TB
 
-    class Config {
-        <<module>>
-        config.py
+    class ParticleType {
+        +int id
+        +str name
+        +str color
     }
 
-    class Simulation {
-        <<module>>
-        simulation.py
+    class ParticleData {
+        +ndarray positions
+        +ndarray velocities
+        +ndarray types
     }
 
-    class Visualization {
-        <<module>>
-        visualization.py
+    class SimulationSettings {
+        +int n_particles
+        +float damping
+        +float interaction_radius
+        +ndarray interaction_matrix
     }
 
-    class Tests {
-        <<module>>
-        tests/
+    class ParticleSimulation {
+        +ParticleData particles
+        +step()
+        +calculate_forces()
     }
 
-    class Benchmark {
-        <<module>>
-        benchmarks/
+    class ParticleVisualization {
+        +render(particles)
     }
 
-    Simulation ..> Config : verwendet Parameter
-    Visualization ..> Simulation : liest Partikelzustand
-    Tests ..> Simulation : testet
-    Tests ..> Config : testet
-    Benchmark ..> Simulation : misst Laufzeit
-```
+    ParticleSimulation *-- ParticleData : verwaltet
+    ParticleSimulation --> SimulationSettings : verwendet
+    ParticleData --> ParticleType : gehoert zu
+    ParticleVisualization ..> ParticleData : liest
+    ParticleVisualization ..> ParticleType : verwendet Farben
+
 
 ## Verantwortlichkeiten
 
 | Komponente | Aufgabe |
 |---|---|
-| `config.py` | Verwaltet zentrale Parameter wie Partikelzahl, Interaktionsmatrix, Reichweite, Dämpfung, Zeitschritt und Seed. |
-| `simulation.py` | Verwaltet Positionen, Geschwindigkeiten und Typen der Partikel. Berechnet Wechselwirkungen und aktualisiert den Zustand pro Simulationsschritt. |
-| `visualization.py` | Liest den aktuellen Simulationszustand und stellt Partikel und ihre Bewegung grafisch dar. |
-| `tests/` | Prüft die Konfiguration und die Simulationslogik ohne grafisches Fenster. |
-| `benchmarks/benchmark_simulation.py` | Misst die Laufzeit von Simulationsschritten für verschiedene Partikelzahlen ohne grafisches Fenster. |
+| `config.py` | Enthält die Klasse `SimulationSettings` und verwaltet zentrale Parameter wie Partikelzahl, Interaktionsmatrix, Reichweite, Dämpfung, Zeitschritt und Seed. |
+| `particles.py` | Enthält `ParticleData` zur Speicherung der Positionen, Geschwindigkeiten und Typ-IDs aller Partikel sowie `ParticleType` für allgemeine Typeigenschaften wie Name und Farbe. |
+| `simulation.py` | Enthält `ParticleSimulation`. Berechnet die Wechselwirkungen zwischen Partikeln und aktualisiert ihre Positionen und Geschwindigkeiten bei jedem Simulationsschritt. |
+| `visualization.py` | Enthält `ParticleVisualization`. Liest den aktuellen Partikelzustand und stellt die verschiedenen Partikeltypen und ihre Bewegungen grafisch dar. |
+| `tests/` | Enthält automatisierte Tests für Konfiguration, Partikeldaten und Simulationslogik, die ohne grafisches Fenster ausgeführt werden können. |
+| `benchmarks/benchmark_simulation.py` | Misst die Laufzeit von Simulationsschritten für unterschiedliche Partikelzahlen ohne grafisches Fenster. |
+
 
 ## Datenfluss
 
