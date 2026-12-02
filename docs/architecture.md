@@ -28,6 +28,7 @@ flowchart TD
 
 Das folgende UML-Diagramm zeigt die Komponenten der Anwendung und ihre Abhängigkeiten.
 
+```mermaid
 classDiagram
     direction TB
 
@@ -65,7 +66,7 @@ classDiagram
     ParticleData --> ParticleType : gehoert zu
     ParticleVisualization ..> ParticleData : liest
     ParticleVisualization ..> ParticleType : verwendet Farben
-
+```
 
 ## Verantwortlichkeiten
 
