@@ -210,6 +210,42 @@ Für die Kernlogik der Simulation wird eine Testabdeckung von mindestens **70 %*
 
 **Empfehlung:** Commit-Messages auf Englisch und im Imperativ schreiben. So bleibt die Git-History einheitlich.
 
+<details>
+<summary><h3>Branch Naming Conventions</h3></summary>
+
+Branch-Namen müssen eindeutig, verständlich und dem zugehörigen GitHub Issue zuordenbar sein.
+
+**Format:** `<type>/<issue-number>-<short-description>`
+
+| Type | Bedeutung | Beispiel |
+| --- | --- | --- |
+| `feat` | Neue Funktion | `feat/35-particle-movement` |
+| `fix` | Fehlerbehebung | `fix/36-boundary-handling` |
+| `docs` | Dokumentation | `docs/34-branch-naming-convention` |
+| `refactor` | Codeverbesserung | `refactor/37-force-calculation` |
+| `test` | Tests | `test/38-particle-interactions` |
+| `chore` | Projektverwaltung und Wartung | `chore/39-update-dependencies` |
+| `ci` | CI/CD-Konfiguration | `ci/40-python-matrix` |
+| `build` | Build-System und Dependencies | `build/41-add-numpy` |
+| `perf` | Performanceoptimierung | `perf/42-optimize-simulation` |
+| `style` | Formatierung | `style/43-format-python-files` |
+
+**Regeln:**
+
+- Branch-Namen werden auf Englisch geschrieben.
+- Nur Kleinbuchstaben, Zahlen und Bindestriche verwenden. `/` trennt den Type vom restlichen Namen.
+- Die Nummer des zugehörigen GitHub Issues muss enthalten sein.
+- Die Beschreibung soll kurz, eindeutig und aussagekräftig sein.
+- Die Branch-Typen orientieren sich an unseren Conventional Commits.
+- Mehrere Branches pro Issue sind zulässig, sofern sie unterschiedliche Teilaufgaben bearbeiten.
+- Geschützte Branches wie `main` sind von dieser Namenskonvention ausgenommen.
+
+**Referenzen:**
+
+- [Git – Reference Naming Rules](https://git-scm.com/docs/git-check-ref-format)
+- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+
+</details>
 </details>
 
 <details>
