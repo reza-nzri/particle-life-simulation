@@ -33,6 +33,9 @@ class SimulationSettings:
     interaction_radius: float
     interaction_matrix: NDArray[np.float64]
     seed: int | None = None
+    n_particles: int = 1000
+    width: float = 100.0
+    height: float = 100.0
 
     def __post_init__(self) -> None:
         """Überprüft die Simulationsparameter und die Interaktionsmatrix.
@@ -58,3 +61,12 @@ class SimulationSettings:
 
         if not np.all(np.isfinite(self.interaction_matrix)):
             raise ValueError("Die Interaktionsmatrix enthält ungültige Werte.")
+
+        if self.n_particles <= 0:
+            raise ValueError("Die Partikelanzahl muss positiv sein.")
+
+        if not np.isfinite(self.width) or self.width <= 0:
+            raise ValueError("Die Weltbreite muss positiv und endlich sein.")
+
+        if not np.isfinite(self.height) or self.height <= 0:
+            raise ValueError("Die Welthöhe muss positiv und endlich sein.")

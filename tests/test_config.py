@@ -156,3 +156,45 @@ def test_invalid_radius(radius: float) -> None:
     """
     with pytest.raises(ValueError):
         SimulationSettings(4, radius, np.zeros((4, 4)))
+
+
+@pytest.mark.parametrize("n_particles", [0, -1])
+def test_invalid_particle_count(n_particles: int) -> None:
+    """Prüft die Ablehnung einer ungültigen Partikelanzahl.
+
+    Parameter:
+        n_particles: Ungültige Partikelanzahl.
+
+    Rückgabe:
+        None.
+    """
+    with pytest.raises(ValueError):
+        SimulationSettings(4, 5.0, np.zeros((4, 4)), n_particles=n_particles)
+
+
+@pytest.mark.parametrize("width", [0.0, -1.0, np.nan, np.inf])
+def test_invalid_width(width: float) -> None:
+    """Prüft die Ablehnung einer ungültigen Weltbreite.
+
+    Parameter:
+        width: Ungültige Weltbreite.
+
+    Rückgabe:
+        None.
+    """
+    with pytest.raises(ValueError):
+        SimulationSettings(4, 5.0, np.zeros((4, 4)), width=width)
+
+
+@pytest.mark.parametrize("height", [0.0, -1.0, np.nan, np.inf])
+def test_invalid_height(height: float) -> None:
+    """Prüft die Ablehnung einer ungültigen Welthöhe.
+
+    Parameter:
+        height: Ungültige Welthöhe.
+
+    Rückgabe:
+        None.
+    """
+    with pytest.raises(ValueError):
+        SimulationSettings(4, 5.0, np.zeros((4, 4)), height=height)
