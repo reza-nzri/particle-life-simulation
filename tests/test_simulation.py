@@ -1,13 +1,11 @@
 # Tests für die Simulation: Platzhalter.
 
-
 import numpy as np
 
 from particle_life_simulation.simulation import apply_boundary_conditions
 
 
-
-#Tests für die Randbehandlung
+# Tests für die Randbehandlung
 def test_right_boundary():
     positions = np.array([[105.0, 50.0]])
     result = apply_boundary_conditions(positions, 100, 100)
@@ -51,17 +49,21 @@ def test_corner_boundary():
 
 
 def test_multiple_particles():
-    positions = np.array([
-        [105.0, 50.0],
-        [-5.0, 50.0],
-        [30.0, 40.0],
-    ])
+    positions = np.array(
+        [
+            [105.0, 50.0],
+            [-5.0, 50.0],
+            [30.0, 40.0],
+        ]
+    )
 
-    expected = np.array([
-        [5.0, 50.0],
-        [95.0, 50.0],
-        [30.0, 40.0],
-    ])
+    expected = np.array(
+        [
+            [5.0, 50.0],
+            [95.0, 50.0],
+            [30.0, 40.0],
+        ]
+    )
 
     result = apply_boundary_conditions(positions, 100, 100)
 
