@@ -33,6 +33,7 @@ class SimulationSettings:
     n_types: int
     interaction_radius: float
     interaction_matrix: NDArray[np.float64]
+    seed: int | None = None
 
     def __post_init__(self) -> None:
         """Überprüft die Simulationsparameter und die Interaktionsmatrix.
