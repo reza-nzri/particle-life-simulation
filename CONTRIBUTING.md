@@ -7,7 +7,7 @@ Dieses Dokument beschreibt die Coding Conventions und Entwicklungsregeln für da
 
 - **Code:** Englische Namen für Variablen, Funktionen, Klassen und Module.
 - **Kommentare:** Einfaches, verständliches Deutsch.
-- **Docstrings:** Einfaches Deutsch.****
+- **Docstrings:** Einfaches Deutsch.
 - **Dokumentation:** Deutsch, einschließlich README und Markdown-Dateien.
 - **Commit-Messages:** Englisch.
 
