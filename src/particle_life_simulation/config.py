@@ -1,4 +1,3 @@
-
 """Verwaltung der Simulationsparameter und Interaktionsmatrix."""
 
 from dataclasses import dataclass
