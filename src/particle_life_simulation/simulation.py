@@ -3,7 +3,7 @@
 import numpy as np
 
 
-#Randbehandlung: Wrap-around-Prinzip. Das bedeutet: Wenn ein Partikel die Welt auf einer Seite verlässt,
+# Randbehandlung: Wrap-around-Prinzip. Das bedeutet: Wenn ein Partikel die Welt auf einer Seite verlässt,
 # erscheint es auf der gegenüberliegenden Seite wieder.
 def apply_boundary_conditions(
     positions: np.ndarray,
