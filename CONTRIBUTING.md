@@ -2,7 +2,8 @@
 
 Dieses Dokument beschreibt die Coding Conventions und Entwicklungsregeln für das Projekt **Particle Life Simulation**.
 
-## 1. Sprache und Dokumentation
+<details>
+<summary><h2>Sprache und Dokumentation</h2></summary>
 
 - **Code:** Englische Namen für Variablen, Funktionen, Klassen und Module.
 - **Kommentare:** Einfaches, verständliches Deutsch.
@@ -10,14 +11,87 @@ Dieses Dokument beschreibt die Coding Conventions und Entwicklungsregeln für da
 - **Dokumentation:** Deutsch, einschließlich README und Markdown-Dateien.
 - **Commit-Messages:** Englisch.
 
-Jede Funktion erhält einen kurzen Docstring, der ihren Zweck sowie **Input (Parameter)** und **Output (Rückgabewert)** beschreibt. Bei Funktionen ohne Rückgabewert wird dies entsprechend angegeben.
-
 Kommentare sollen erklären, *warum* etwas gemacht wird, nicht jede offensichtliche Codezeile wiederholen.
 
-## 2. Naming Conventions
+<details>
+<summary><h3>Google-Style Docstrings</h3></summary>
+
+Für alle Python-Funktionen und Methoden verwenden wir Google-Style Docstrings in einfachem Deutsch.
+
+Jede Funktion erhält einen kurzen Docstring, der ihren Zweck sowie **Input (Parameter)** und **Output (Rückgabewert)** beschreibt. Bei Funktionen ohne Rückgabewert wird dies entsprechend angegeben.
+
+Docstrings enthalten eine kurze Beschreibung sowie bei Bedarf folgende Abschnitte:
+
+- `Args`: Parameter und deren Bedeutung.
+- `Returns`: Rückgabewert und dessen Bedeutung.
+- `Raises`: Mögliche Exceptions.
+
+<details>
+<summary>Illustratives Beispiel:</summary>
+
+```python
+def add_numbers(a: int, b: int) -> int:
+    """Addiert zwei Zahlen.
+
+    Args:
+        a (int): Erste Zahl.
+        b (int): Zweite Zahl.
+
+    Returns:
+        int: Summe der beiden Zahlen.
+    """
+    return a + b
+```
+</details>
+
+**Quelle:** [Google Python Style Guide – Docstrings](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings)
+</details>
+
+<details>
+<summary><h3>Module-Docstrings</h3></summary>
+
+Jede Python-Datei im Projekt (einschließlich Skripten, Modulen und Testdateien) beginnt mit einem kurzen Module-Docstring.
+
+**Position:** Ganz am Anfang der Python-Datei, vor allen Imports, Konstanten, Klassen und Funktionen.
+
+Der Module-Docstring beschreibt den Zweck der Datei, ihre Aufgaben und Rolle innerhalb des Projekts.
+
+Bei relevanten Änderungen muss der Module-Docstring aktualisiert werden.
+
+<details>
+<summary>Illustratives Beispiel:</summary>
+
+```python
+"""Berechnet die Wechselwirkungen zwischen Partikeln.
+
+Dieses Modul berechnet Anziehungs- und Abstoßungskräfte
+zwischen Partikeln innerhalb der Simulation.
+
+Typical usage example:
+
+    from particle_life_simulation.simulation import calculate_force
+    force = calculate_force(particle_a, particle_b)
+"""
+
+import numpy as np
+```
+
+</details>
+
+**Quellen:**
+
+- [Google Python Style Guide – Modules](https://google.github.io/styleguide/pyguide.html#382-modules)
+- [PEP 257 – Docstring Conventions](https://peps.python.org/pep-0257/)
+
+</details>
+
+</details>
+
+<details>
+<summary><h2>Naming Conventions</h2></summary>
 
 | Element | Konvention | Beispiel |
-|---|---|---|
+| --- | --- | --- |
 | Variablen | `snake_case` | `first_name`, `total_count` |
 | Funktionen | `snake_case` | `calculate_average()` |
 | Konstanten | `UPPER_SNAKE_CASE` | `MAX_SPEED = 100` |
@@ -27,7 +101,10 @@ Kommentare sollen erklären, *warum* etwas gemacht wird, nicht jede offensichtli
 
 Die Benennung orientiert sich an [PEP 8](https://peps.python.org/pep-0008/). Namen sollen eindeutig und verständlich sein.
 
-## 3. Python Coding Conventions
+</details>
+
+<details>
+<summary><h2>Python Coding Conventions</h2></summary>
 
 - **PEP 8:** Einheitlicher Python-Code-Stil.
 - **Type Hints:** Für alle Funktionen und Methoden Parameter- und Rückgabetypen angeben (PEP 484). Variablen bei Bedarf typisieren.
@@ -39,7 +116,10 @@ Die Benennung orientiert sich an [PEP 8](https://peps.python.org/pep-0008/). Nam
 - **Fehlerbehandlung:** Konkrete Exceptions verwenden und Fehler nicht stillschweigend ignorieren.
 - **Dependencies:** Nur benötigte Pakete hinzufügen und mit `uv` verwalten.
 
-## 4. Projektarchitektur
+</details>
+
+<details>
+<summary><h2>Projektarchitektur</h2></summary>
 
 - Simulationslogik und Visualisierung bleiben getrennt.
 - Die Simulationslogik muss ohne grafische Oberfläche ausführbar und testbar sein.
@@ -47,7 +127,10 @@ Die Benennung orientiert sich an [PEP 8](https://peps.python.org/pep-0008/). Nam
 - Neue Module sollen eine eindeutige Aufgabe erfüllen.
 - Architekturänderungen werden in [docs/architecture.md](docs/architecture.md) dokumentiert.
 
-## 5. Tests und Codequalität
+</details>
+
+<details>
+<summary><h2>Tests und Codequalität</h2></summary>
 
 Für neue Funktionen und Fehlerbehebungen sollen passende Tests geschrieben werden.
 
@@ -83,7 +166,10 @@ uv run pytest --cov=particle_life_simulation --cov-report=term-missing
 
 Für die Kernlogik der Simulation wird eine Testabdeckung von mindestens **70 %** angestrebt.
 
-## 6. Git Workflow
+</details>
+
+<details>
+<summary><h2>Git Workflow</h2></summary>
 
 - Änderungen auf eigenen Feature Branches entwickeln.
 - Kleine, thematisch zusammengehörige Commits erstellen.
@@ -91,12 +177,15 @@ Für die Kernlogik der Simulation wird eine Testabdeckung von mindestens **70 %*
 - Pull Requests vor dem Merge überprüfen.
 - Keine unnötigen oder automatisch generierten Dateien committen.
 
-## 7. Conventional Commits
+</details>
+
+<details>
+<summary><h2>Conventional Commits</h2></summary>
 
 **Format:** `type(scope): kurze Beschreibung`
 
 | Type | Bedeutung | Beispiel |
-|---|---|---|
+| --- | --- | --- |
 | `feat` | Neue Funktion | `feat: add particle movement` |
 | `fix` | Fehlerbehebung | `fix: correct particle velocity` |
 | `docs` | Dokumentation | `docs: update README` |
@@ -108,7 +197,8 @@ Für die Kernlogik der Simulation wird eine Testabdeckung von mindestens **70 %*
 | `perf` | Performance verbessern | `perf: optimize particle interactions` |
 | `style` | Formatierung ohne Logikänderung | `style: format Python files` |
 
-**Beispiel mit Scope:**
+<details>
+<summary>Beispiel mit Scope:</summary>
 
 `feat(simulation): implement particle attraction`
 
@@ -116,9 +206,14 @@ Für die Kernlogik der Simulation wird eine Testabdeckung von mindestens **70 %*
 - `simulation` = betroffener Projektbereich (optional)
 - `implement particle attraction` = kurze Beschreibung
 
+</details>
+
 **Empfehlung:** Commit-Messages auf Englisch und im Imperativ schreiben. So bleibt die Git-History einheitlich.
 
-## 8. Pull Requests
+</details>
+
+<details>
+<summary><h2>Pull Requests</h2></summary>
 
 Ein Pull Request sollte:
 
@@ -128,10 +223,14 @@ Ein Pull Request sollte:
 - Erfolgreiche Tests und Codeprüfungen vorweisen.
 - Bei Bedarf die Dokumentation aktualisieren.
 
-## 9. Referenzen
+</details>
+
+<details>
+<summary><h3>Referenzen</h3></summary>
 
 - [PEP 8 – Style Guide for Python Code](https://peps.python.org/pep-0008/)
 - [PEP 257 – Docstring Conventions](https://peps.python.org/pep-0257/)
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 - [uv Documentation](https://docs.astral.sh/uv/)
 - [Ruff Documentation](https://docs.astral.sh/ruff/)
+</details>
