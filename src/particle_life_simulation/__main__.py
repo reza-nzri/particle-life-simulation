@@ -1,5 +1,6 @@
-"""Startet einen kontinuierlichen Simulationslauf ohne Visualisierung."""
+"""Startet einen Simulationslauf ohne Visualisierung."""
 
+import argparse
 import sys
 import time
 
@@ -12,11 +13,12 @@ from particle_life_simulation.config import (
 from particle_life_simulation.simulation import ParticleSimulation
 
 
-def main() -> int:
-    """Führt kontinuierlich Simulationsschritte aus.
+# GEÄNDERT: Kontinuierlicher Modus ist optional.
+def main(continuous: bool = False) -> int:
+    """Führt Simulationsschritte ohne Visualisierung aus.
 
     Parameter:
-        Keine.
+        continuous: Aktiviert einen kontinuierlichen Simulationslauf.
 
     Rückgabe:
         Exit-Code 0 bei erfolgreicher Beendigung.
@@ -37,7 +39,6 @@ def main() -> int:
 
     simulation = ParticleSimulation(settings)
 
-    # NEU: Verteilung der Partikeltypen ausgeben
     type_counts = np.bincount(
         simulation.particles.types,
         minlength=settings.n_types,
@@ -48,14 +49,14 @@ def main() -> int:
     for particle_type, count in enumerate(type_counts):
         print(f"Typ {particle_type}: {count} Partikel")
 
-    # NEU: Interaktionsmatrix ausgeben
     print("\nInteraktionsmatrix:")
     print(settings.interaction_matrix)
 
     step_count = 0
 
     try:
-        while True:
+        # GEÄNDERT: Standardmäßig nur zehn Schritte ausführen.
+        while continuous or step_count < 10:
             simulation.step()
             step_count += 1
 
@@ -73,13 +74,29 @@ def main() -> int:
                 and np.all(np.isfinite(simulation.particles.velocities)),
             )
 
-            time.sleep(0.5)
+            # GEÄNDERT: Wartezeit nur im kontinuierlichen Modus.
+            if continuous:
+                time.sleep(0.5)
 
     except KeyboardInterrupt:
-        print(f"\nSimulation nach {step_count} Schritten beendet.")
+        pass
+
+    print(f"\nSimulation nach {step_count} Schritten beendet.")
 
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # NEU: Auswahl des Ausführungsmodus über das Terminal.
+    parser = argparse.ArgumentParser(
+        description="Startet die Particle Life Simulation."
+    )
+
+    parser.add_argument(
+        "--continuous",
+        action="store_true",
+        help="Führt die Simulation kontinuierlich aus.",
+    )
+
+    args = parser.parse_args()
+    sys.exit(main(continuous=args.continuous))
