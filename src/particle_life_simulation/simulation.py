@@ -3,6 +3,13 @@
 import numpy as np
 from numpy.typing import NDArray
 
+# NEU: Verknüpfung mit Konfiguration und Partikelinitialisierung
+from particle_life_simulation.config import SimulationSettings
+from particle_life_simulation.particles import initialize_particles
+
+# NEU: Mindestabstand für numerische Stabilität
+MIN_DISTANCE = 1e-9
+
 
 def apply_damping(
     velocities: NDArray[np.float64],
@@ -48,18 +55,44 @@ def is_within_interaction_radius(
     distance: float,
     interaction_radius: float,
 ) -> bool:
-    """Check whether a particle is within the interaction radius."""
+    """Prüft, ob ein Partikel innerhalb der Interaktionsreichweite liegt.
+
+    Parameter:
+        distance: Abstand zwischen zwei Partikeln.
+        interaction_radius: Maximale Interaktionsreichweite.
+
+    Rückgabe:
+        True, wenn der Abstand innerhalb der Reichweite liegt.
+    """
     return distance <= interaction_radius
 
 
-# Simulation settings fehlen noch
-# Sie prüft die Interaktionsreichweite und gibt für jedes Partikel
-# einen Kraftvektor zurück.
 class ParticleSimulation:
-    # Euer __init__ und weitere Methoden stehen hier.
+    """Verwaltet die Partikel und führt Simulationsschritte aus."""
 
-    def calculate_forces(self) -> np.ndarray:
-        """Calculate forces between particles within the interaction radius."""
+    # NEU: Initialisierung der Simulation
+    def __init__(self, settings: SimulationSettings) -> None:
+        """Initialisiert die Simulation.
+
+        Parameter:
+            settings: Zentrale Einstellungen der Simulation.
+
+        Rückgabe:
+            None.
+        """
+        self.settings = settings
+        self.particles = initialize_particles(settings)
+
+    # GEÄNDERT: Type Hint und Docstring
+    def calculate_forces(self) -> NDArray[np.float64]:
+        """Berechnet die resultierenden Kräfte auf alle Partikel.
+
+        Parameter:
+            Keine zusätzlichen Parameter.
+
+        Rückgabe:
+            Kraftvektoren aller Partikel in x- und y-Richtung.
+        """
         positions = self.particles.positions
         types = self.particles.types
         interaction_matrix = self.settings.interaction_matrix
@@ -72,7 +105,7 @@ class ParticleSimulation:
             ]
         )
 
-        forces = np.zeros_like(positions, dtype=float)
+        forces = np.zeros_like(positions, dtype=np.float64)
 
         for i in range(len(positions)):
             for j in range(len(positions)):
@@ -82,16 +115,48 @@ class ParticleSimulation:
                 # Kürzesten Abstand unter Berücksichtigung von Wrap-around berechnen
                 direction = positions[j] - positions[i]
                 direction -= world_size * np.round(direction / world_size)
-                distance = np.linalg.norm(direction)
+                distance = float(np.linalg.norm(direction))
 
-                # Bei Abstand auf oder außerhalb des Radius gibt es keine Kraft
-                if distance == 0 or distance >= interaction_radius:
+                if distance <= MIN_DISTANCE or not is_within_interaction_radius(
+                    distance, interaction_radius
+                ):
                     continue
 
                 strength = interaction_matrix[types[i], types[j]]
 
-                # Beispiel-Kraftfunktion: Die Kraft nimmt zum Rand hin ab.
+                # Die Kraft nimmt mit zunehmendem Abstand ab.
                 force_magnitude = strength * (1 - distance / interaction_radius)
-                forces[i] += force_magnitude * direction / distance
+                forces[i] += force_magnitude * (direction / distance)
 
         return forces
+
+    # NEU: Vollständiger Simulationsschritt
+    def step(self) -> None:
+        """Führt einen vollständigen Simulationsschritt aus.
+
+        Parameter:
+            Keine zusätzlichen Parameter.
+
+        Rückgabe:
+            None. Positionen und Geschwindigkeiten werden aktualisiert.
+        """
+        forces = self.calculate_forces()
+
+        # Geschwindigkeiten anhand der Kräfte aktualisieren.
+        self.particles.velocities += forces * self.settings.dt
+
+        # Vorhandene Dämpfungsfunktion anwenden.
+        self.particles.velocities = apply_damping(
+            self.particles.velocities,
+            self.settings.damping,
+        )
+
+        # Positionen anhand der neuen Geschwindigkeiten aktualisieren.
+        self.particles.positions += self.particles.velocities * self.settings.dt
+
+        # Vorhandene Randbehandlung anwenden.
+        self.particles.positions = apply_boundary_conditions(
+            self.particles.positions,
+            self.settings.width,
+            self.settings.height,
+        )

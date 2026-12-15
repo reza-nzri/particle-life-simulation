@@ -37,6 +37,10 @@ class SimulationSettings:
     width: float = 100.0
     height: float = 100.0
 
+    # NEU: Dämpfungsfaktor und Zeitschritt
+    damping: float = 0.9
+    dt: float = 0.1
+
     def __post_init__(self) -> None:
         """Überprüft die Simulationsparameter und die Interaktionsmatrix.
 
@@ -70,3 +74,11 @@ class SimulationSettings:
 
         if not np.isfinite(self.height) or self.height <= 0:
             raise ValueError("Die Welthöhe muss positiv und endlich sein.")
+
+        # NEU: Dämpfungsfaktor validieren
+        if not 0.0 <= self.damping <= 1.0:
+            raise ValueError("Die Dämpfung muss zwischen 0 und 1 liegen.")
+
+        # NEU: Zeitschritt validieren
+        if not np.isfinite(self.dt) or self.dt <= 0:
+            raise ValueError("Der Zeitschritt muss positiv und endlich sein.")
