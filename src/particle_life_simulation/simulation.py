@@ -1,4 +1,3 @@
-
 # Simulationslogik (Partikel, Kräfte, Zeitschritte): Platzhalter.
 
 import numpy as np
