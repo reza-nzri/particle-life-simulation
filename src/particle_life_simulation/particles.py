@@ -1,4 +1,4 @@
-"""Speicherung und Initialisierung der Partikeldaten."""
+"""Definiert Partikeltypen und ihre Farben und initialisiert die Partikeldaten."""
 
 from dataclasses import dataclass
 
@@ -6,6 +6,51 @@ import numpy as np
 from numpy.typing import NDArray
 
 from particle_life_simulation.config import SimulationSettings
+
+
+@dataclass
+class ParticleType:
+    """Beschreibt einen Partikeltyp mit ID, Name und Farbe."""
+
+    id: int
+    name: str
+    color: str
+
+
+# Die Typ-ID dient als Index für die Farbzuordnung. Die Reihenfolge muss dazu passen.
+PARTICLE_TYPES = (
+    ParticleType(0, "A", "red"),
+    ParticleType(1, "B", "green"),
+    ParticleType(2, "C", "blue"),
+    ParticleType(3, "D", "gold"),
+    ParticleType(4, "E", "purple"),
+    ParticleType(5, "F", "cyan"),
+)
+
+
+def get_type_colors(n_types: int) -> tuple[str, ...]:
+    """Liest die Farben der verwendeten Partikeltypen aus der Palette.
+
+    Args:
+        n_types: Anzahl der Partikeltypen.
+
+    Returns:
+        Farbnamen in der Reihenfolge der Typ-IDs.
+
+    Raises:
+        ValueError: Die Typanzahl ist kleiner als eins oder die Palette ist zu kurz.
+    """
+    if n_types < 1:
+        raise ValueError("Mindestens ein Partikeltyp ist erforderlich.")
+    # Nur die Darstellung braucht für jeden Typ eine Farbe.
+    if n_types > len(PARTICLE_TYPES):
+        raise ValueError("Für jeden Partikeltyp muss eine Farbe hinterlegt sein.")
+
+    colors = []
+    # [:n_types] wählt die ersten n_types Einträge in der Reihenfolge der Typ-IDs.
+    for particle_type in PARTICLE_TYPES[:n_types]:
+        colors.append(particle_type.color)
+    return tuple(colors)  # Im Tupel kann die fertige Farbfolge nicht verändert werden.
 
 
 @dataclass
@@ -20,10 +65,10 @@ class ParticleData:
 def initialize_particles(settings: SimulationSettings) -> ParticleData:
     """Initialisiert alle Partikel anhand der Simulationseinstellungen.
 
-    Parameter:
+    Args:
         settings: Konfiguration der Simulation.
 
-    Rückgabe:
+    Returns:
         Initialisierte Partikeldaten mit Positionen,
         Geschwindigkeiten und Typen.
     """

@@ -1,10 +1,46 @@
-"""Tests zur Speicherung und Initialisierung der Partikeldaten."""
+"""Tests für Typfarben sowie Speicherung und Initialisierung der Partikeldaten."""
 
 import numpy as np
 import pytest
 
 from particle_life_simulation.config import SimulationSettings
-from particle_life_simulation.particles import initialize_particles
+from particle_life_simulation.particles import (
+    PARTICLE_TYPES,
+    get_type_colors,
+    initialize_particles,
+)
+
+
+@pytest.mark.parametrize("n_types", [1, 2, 4, 6])
+def test_type_colors(n_types: int) -> None:
+    """Prüft die eindeutige Farbzuordnung in der Reihenfolge der Typ-IDs.
+
+    Args:
+        n_types: Anzahl der Partikeltypen.
+
+    Returns:
+        None.
+    """
+    colors = get_type_colors(n_types)
+
+    assert len(colors) == n_types
+    assert len(set(colors)) == n_types
+    for particle_type in PARTICLE_TYPES[:n_types]:
+        assert colors[particle_type.id] == particle_type.color
+
+
+@pytest.mark.parametrize("n_types", [0, -1, len(PARTICLE_TYPES) + 1])
+def test_type_colors_invalid_count(n_types: int) -> None:
+    """Prüft, ob eine ungültige Typanzahl oder zu kurze Palette erkannt wird.
+
+    Args:
+        n_types: Anzahl der Partikeltypen.
+
+    Returns:
+        None.
+    """
+    with pytest.raises(ValueError):
+        get_type_colors(n_types)
 
 
 @pytest.fixture

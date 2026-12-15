@@ -1,4 +1,4 @@
-"""Tests der Simulationskonfiguration und Interaktionsmatrix."""
+"""Tests für Simulationskonfiguration und Interaktionsmatrix."""
 
 import numpy as np
 import pytest
@@ -9,19 +9,20 @@ from particle_life_simulation.config import (
 )
 
 
-@pytest.mark.parametrize("n_types", [4, 6])
+@pytest.mark.parametrize("n_types", [1, 2, 4, 6])
 def test_matrix_shape(n_types: int) -> None:
-    """Prüft die Matrixgröße für verschiedene Typanzahlen.
+    """Prüft die Matrixgröße und ob die Konfiguration die Matrix akzeptiert.
 
-    Parameter:
+    Args:
         n_types: Anzahl der Partikeltypen.
 
-    Rückgabe:
+    Returns:
         None.
     """
     matrix = create_interaction_matrix(n_types, seed=42)
 
     assert matrix.shape == (n_types, n_types)
+    SimulationSettings(n_types, 5.0, matrix)
 
 
 def test_matrix_values() -> None:
@@ -96,20 +97,21 @@ def test_custom_matrix() -> None:
     np.testing.assert_array_equal(settings.interaction_matrix, matrix)
 
 
-def test_invalid_number_of_types() -> None:
-    """Prüft die Mindestanzahl der Partikeltypen.
+@pytest.mark.parametrize("n_types", [0, -1])
+def test_invalid_number_of_types(n_types: int) -> None:
+    """Prüft, dass null und negative Typanzahlen abgelehnt werden.
 
-    Parameter:
-        Keine.
+    Args:
+        n_types: Ungültige Anzahl der Partikeltypen.
 
-    Rückgabe:
+    Returns:
         None.
     """
-    with pytest.raises(ValueError):
-        create_interaction_matrix(3)
+    with pytest.raises(ValueError, match="Mindestens ein Partikeltyp"):
+        create_interaction_matrix(n_types)
 
-    with pytest.raises(ValueError):
-        SimulationSettings(3, 5.0, np.zeros((3, 3)))
+    with pytest.raises(ValueError, match="Mindestens ein Partikeltyp"):
+        SimulationSettings(n_types, 5.0, np.zeros((1, 1)))
 
 
 def test_invalid_matrix_shape() -> None:

@@ -1,9 +1,11 @@
-"""Verwaltung der Simulationsparameter und Interaktionsmatrix."""
+"""Verwaltet Simulationsparameter und Interaktionsmatrix."""
 
 from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import NDArray
+
+DEFAULT_PARTICLE_TYPES = 4
 
 
 def create_interaction_matrix(
@@ -11,17 +13,21 @@ def create_interaction_matrix(
 ) -> NDArray[np.float64]:
     """Erstellt eine zufällige Interaktionsmatrix.
 
-    Parameter:
+    Args:
         n_types: Anzahl der Partikeltypen.
         seed: Optionaler Seed für die reproduzierbare Erstellung.
 
-    Rückgabe:
+    Returns:
         Quadratische Interaktionsmatrix mit Werten zwischen -1 und 1.
+
+    Raises:
+        ValueError: Die Anzahl der Partikeltypen ist kleiner als eins.
     """
-    if n_types < 4:
-        raise ValueError("Mindestens vier Partikeltypen erforderlich.")
+    if n_types < 1:
+        raise ValueError("Mindestens ein Partikeltyp ist erforderlich.")
 
     rng = np.random.default_rng(seed)
+    # Jede Kombination aus zwei Typen braucht einen Eintrag, auch Paare gleichen Typs.
     return rng.uniform(-1.0, 1.0, size=(n_types, n_types))
 
 
@@ -44,14 +50,14 @@ class SimulationSettings:
     def __post_init__(self) -> None:
         """Überprüft die Simulationsparameter und die Interaktionsmatrix.
 
-        Parameter:
-            Keine zusätzlichen Parameter.
+        Returns:
+            None.
 
-        Rückgabe:
-            None. Bei ungültigen Werten wird ValueError ausgelöst.
+        Raises:
+            ValueError: Ein Simulationsparameter oder die Matrix ist ungültig.
         """
-        if self.n_types < 4:
-            raise ValueError("Mindestens vier Partikeltypen erforderlich.")
+        if self.n_types < 1:
+            raise ValueError("Mindestens ein Partikeltyp ist erforderlich.")
 
         if not np.isfinite(self.interaction_radius) or self.interaction_radius <= 0:
             raise ValueError("Die Reichweite muss positiv und endlich sein.")
