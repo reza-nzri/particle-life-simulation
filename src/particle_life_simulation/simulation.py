@@ -1,6 +1,19 @@
+
 # Simulationslogik (Partikel, Kräfte, Zeitschritte): Platzhalter.
 
 import numpy as np
+
+
+# Randbehandlung: Wrap-around-Prinzip.
+# Verlässt ein Partikel die Welt auf einer Seite,
+# erscheint es auf der gegenüberliegenden Seite wieder.
+def apply_boundary_conditions(
+    positions: np.ndarray,
+    width: float,
+    height: float,
+) -> np.ndarray:
+    """Apply periodic boundary conditions to particle positions."""
+    return positions % np.array([width, height])
 
 
 def is_within_interaction_radius(
@@ -12,7 +25,8 @@ def is_within_interaction_radius(
 
 
 # Simulation settings fehlen noch
-# Sie prüft die Interaktionsreichweite und gibt für jedes Partikel einen Kraftvektor zurück.
+# Sie prüft die Interaktionsreichweite und gibt für jedes Partikel
+# einen Kraftvektor zurück.
 class ParticleSimulation:
     # Euer __init__ und weitere Methoden stehen hier.
 
