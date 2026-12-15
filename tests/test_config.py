@@ -1,5 +1,3 @@
-# Tests für die Konfiguration: Platzhalter.
-
 """Tests der Simulationskonfiguration und Interaktionsmatrix."""
 
 import numpy as np
@@ -198,3 +196,48 @@ def test_invalid_height(height: float) -> None:
     """
     with pytest.raises(ValueError):
         SimulationSettings(4, 5.0, np.zeros((4, 4)), height=height)
+
+
+# NEU: Tests für den Dämpfungsfaktor
+@pytest.mark.parametrize("damping", [-0.1, 1.1, np.nan, np.inf, -np.inf])
+def test_invalid_damping(damping: float) -> None:
+    """Prüft die Ablehnung ungültiger Dämpfungsfaktoren.
+
+    Parameter:
+        damping: Ungültiger Dämpfungsfaktor.
+
+    Rückgabe:
+        None.
+    """
+    with pytest.raises(ValueError):
+        SimulationSettings(4, 5.0, np.zeros((4, 4)), damping=damping)
+
+
+@pytest.mark.parametrize("damping", [0.0, 1.0])
+def test_valid_damping(damping: float) -> None:
+    """Prüft die gültigen Grenzen des Dämpfungsfaktors.
+
+    Parameter:
+        damping: Gültiger Dämpfungsfaktor.
+
+    Rückgabe:
+        None.
+    """
+    settings = SimulationSettings(4, 5.0, np.zeros((4, 4)), damping=damping)
+
+    assert settings.damping == damping
+
+
+# NEU: Tests für den Zeitschritt
+@pytest.mark.parametrize("dt", [0.0, -0.1, np.nan, np.inf, -np.inf])
+def test_invalid_dt(dt: float) -> None:
+    """Prüft die Ablehnung ungültiger Zeitschritte.
+
+    Parameter:
+        dt: Ungültiger Zeitschritt.
+
+    Rückgabe:
+        None.
+    """
+    with pytest.raises(ValueError):
+        SimulationSettings(4, 5.0, np.zeros((4, 4)), dt=dt)
