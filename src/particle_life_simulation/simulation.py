@@ -22,6 +22,7 @@ def apply_damping(
 
     return velocities * damping
 
+
 # Randbehandlung: Wrap-around-Prinzip.
 # Verlässt ein Partikel die Welt auf einer Seite,
 # erscheint es auf der gegenüberliegenden Seite wieder.

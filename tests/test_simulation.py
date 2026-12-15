@@ -1,4 +1,3 @@
-
 # Tests für die Simulation: Platzhalter.
 
 import numpy as np
