@@ -2,107 +2,49 @@
 
 import argparse
 import sys
-import time
 
-import numpy as np
-
-from particle_life_simulation.config import (
-    DEFAULT_PARTICLE_TYPES,
-    SimulationSettings,
-    create_interaction_matrix,
-)
-from particle_life_simulation.simulation import ParticleSimulation
+from particle_life_simulation.particlelifesimulation import ParticleLifeSimulation
 
 
-# GEÄNDERT: Kontinuierlicher Modus ist optional.
-def main(continuous: bool = False, n_types: int = DEFAULT_PARTICLE_TYPES) -> int:
-    """Führt Simulationsschritte ohne Visualisierung aus.
+def main(steps: int) -> int:
+    """Einstiegspunkt zum starten der Simulation.
 
     Args:
-        continuous: Bei True läuft die Simulation bis zum Abbruch.
-            Standardmäßig endet sie nach zehn Schritten.
-        n_types: Anzahl der Partikeltypen.
+        steps: die Anzahl an Simulationsschritten die durchgeführt werden soll
 
     Returns:
         Exit-Code 0 bei erfolgreicher Beendigung.
-
-    Raises:
-        ValueError: Die Anzahl der Partikeltypen ist kleiner als eins.
     """
-    seed = 42
-
-    settings = SimulationSettings(
-        n_types=n_types,
-        interaction_radius=10.0,
-        interaction_matrix=create_interaction_matrix(n_types, seed),
-        seed=seed,
-        n_particles=100,
-        width=100.0,
-        height=100.0,
-        damping=0.9,
-        dt=0.1,
-    )
-
-    simulation = ParticleSimulation(settings)
-
-    type_counts = np.bincount(
-        simulation.particles.types,
-        minlength=settings.n_types,
-    )
-
-    print("Verteilung der Partikeltypen:")
-
-    for particle_type, count in enumerate(type_counts):
-        print(f"Typ {particle_type}: {count} Partikel")
-
-    print("\nInteraktionsmatrix:")
-    print(settings.interaction_matrix)
-
-    step_count = 0
-
-    try:
-        # GEÄNDERT: Standardmäßig nur zehn Schritte ausführen.
-        while continuous or step_count < 10:
-            simulation.step()
-            step_count += 1
-
-            print(f"\n--- Simulationsschritt {step_count} ---")
-
-            print("Positionen der ersten fünf Partikel:")
-            print(simulation.particles.positions[:5])
-
-            print("Geschwindigkeiten der ersten fünf Partikel:")
-            print(simulation.particles.velocities[:5])
-
-            print(
-                "Alle Werte endlich:",
-                np.all(np.isfinite(simulation.particles.positions))
-                and np.all(np.isfinite(simulation.particles.velocities)),
-            )
-
-            # GEÄNDERT: Wartezeit nur im kontinuierlichen Modus.
-            if continuous:
-                time.sleep(0.5)
-
-    except KeyboardInterrupt:
-        pass
-
-    print(f"\nSimulation nach {step_count} Schritten beendet.")
-
+    parti_sim = ParticleLifeSimulation()
+    parti_sim.run(max_steps=steps)
     return 0
 
 
+def positive_int(value: int) -> int:
+    try:
+        if isinstance(value, float):
+            raise argparse.ArgumentTypeError("Keine gültige ganze Zahl")
+        num = int(value)
+        if num <= 0:
+            raise argparse.ArgumentTypeError(
+                "Anzahl der Simulationsschritte muss höher als 0 sein"
+            )
+        return num
+    except ValueError as err:
+        raise argparse.ArgumentTypeError("Keine gültige ganze Zahl") from err
+
+
 if __name__ == "__main__":
-    # NEU: Auswahl des Ausführungsmodus über das Terminal.
     parser = argparse.ArgumentParser(
         description="Startet die Particle Life Simulation."
     )
 
     parser.add_argument(
-        "--continuous",
-        action="store_true",
-        help="Führt die Simulation kontinuierlich aus.",
+        "-s",
+        "--steps",
+        type=positive_int,
+        help="Definere die Anzahl an Simulationsschritten. Falls nicht angegeben wird die Simulation endlos ausgeführt",
     )
 
     args = parser.parse_args()
-    sys.exit(main(continuous=args.continuous))
+    sys.exit(main(steps=args.steps))

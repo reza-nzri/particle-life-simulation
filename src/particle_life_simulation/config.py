@@ -6,6 +6,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 DEFAULT_PARTICLE_TYPES = 4
+FPS_LIMIT = 10
 
 
 def create_interaction_matrix(
@@ -42,8 +43,6 @@ class SimulationSettings:
     n_particles: int = 1000
     width: float = 100.0
     height: float = 100.0
-
-    # NEU: Dämpfungsfaktor und Zeitschritt
     damping: float = 0.9
     dt: float = 0.1
 
