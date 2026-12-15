@@ -7,7 +7,7 @@ import time
 import numpy as np
 
 from particle_life_simulation.config import (
-    MIN_PARTICLE_TYPES,
+    DEFAULT_PARTICLE_TYPES,
     SimulationSettings,
     create_interaction_matrix,
 )
@@ -15,18 +15,21 @@ from particle_life_simulation.simulation import ParticleSimulation
 
 
 # GEÄNDERT: Kontinuierlicher Modus ist optional.
-def main(continuous: bool = False) -> int:
+def main(continuous: bool = False, n_types: int = DEFAULT_PARTICLE_TYPES) -> int:
     """Führt Simulationsschritte ohne Visualisierung aus.
 
     Args:
         continuous: Bei True läuft die Simulation bis zum Abbruch.
             Standardmäßig endet sie nach zehn Schritten.
+        n_types: Anzahl der Partikeltypen.
 
     Returns:
         Exit-Code 0 bei erfolgreicher Beendigung.
+
+    Raises:
+        ValueError: Die Anzahl der Partikeltypen ist kleiner als eins.
     """
     seed = 42
-    n_types = MIN_PARTICLE_TYPES
 
     settings = SimulationSettings(
         n_types=n_types,

@@ -72,8 +72,8 @@ classDiagram
 
 | Komponente | Aufgabe |
 |---|---|
-| `config.py` | Enthält die Klasse `SimulationSettings` und verwaltet zentrale Parameter wie Partikelzahl, Interaktionsmatrix, Reichweite, Dämpfung, Zeitschritt und Seed. |
-| `particles.py` | Enthält `ParticleData` zur Speicherung der Positionen, Geschwindigkeiten und Typ-IDs aller Partikel sowie `ParticleType` für Name und Farbe. Jeder Typ, der dargestellt werden soll, braucht einen Eintrag in `PARTICLE_TYPES`. Neue Einträge erhalten die nächste ID und eine eigene Farbe. `SimulationSettings.type_colors` liefert die Farben in der Reihenfolge der Typ-IDs. |
+| `config.py` | Enthält `SimulationSettings` und verwaltet zentrale Parameter wie Partikelzahl, Interaktionsmatrix, Reichweite, Dämpfung, Zeitschritt und Seed. `DEFAULT_PARTICLE_TYPES` legt vier Typen für den regulären Start fest. `main()` kann über `n_types` eine andere Anzahl ab eins verwenden. |
+| `particles.py` | Enthält `ParticleData` zur Speicherung der Positionen, Geschwindigkeiten und Typ-IDs aller Partikel sowie `ParticleType` für Name und Farbe. Jeder Typ, der dargestellt werden soll, braucht einen Eintrag in `PARTICLE_TYPES`. Neue Einträge erhalten die nächste ID und eine eigene Farbe. `get_type_colors(n_types)` liefert die Farben in der Reihenfolge der Typ-IDs. |
 | `simulation.py` | Enthält `ParticleSimulation`. Berechnet die Wechselwirkungen zwischen Partikeln und aktualisiert ihre Positionen und Geschwindigkeiten bei jedem Simulationsschritt. |
 | `visualization.py` | Für Milestone 3 ist `ParticleVisualization` geplant. Sie soll die Partikeltypen und ihre Bewegungen grafisch darstellen. |
 | `tests/` | Enthält automatisierte Tests für Konfiguration, Partikeldaten und Simulationslogik, die ohne grafisches Fenster ausgeführt werden können. |
