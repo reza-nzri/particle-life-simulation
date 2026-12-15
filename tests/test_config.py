@@ -1,4 +1,4 @@
-"""Tests der Simulationskonfiguration und Interaktionsmatrix."""
+"""Tests für Simulationskonfiguration, Interaktionsmatrix und Typfarben."""
 
 import numpy as np
 import pytest
@@ -22,6 +22,24 @@ def test_matrix_shape(n_types: int) -> None:
     matrix = create_interaction_matrix(n_types, seed=42)
 
     assert matrix.shape == (n_types, n_types)
+
+
+@pytest.mark.parametrize("n_types", [4, 6])
+def test_type_colors(n_types: int) -> None:
+    """Prüft, ob jede Typ-ID einen eigenen Farbnamen hat.
+
+    Args:
+        n_types: Anzahl der Partikeltypen.
+
+    Returns:
+        None.
+    """
+    settings = SimulationSettings(n_types, 5.0, np.zeros((n_types, n_types)))
+
+    colors = settings.type_colors
+
+    assert len(colors) == n_types
+    assert len(set(colors)) == n_types
 
 
 def test_matrix_values() -> None:

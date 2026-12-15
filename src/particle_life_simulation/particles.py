@@ -1,4 +1,4 @@
-"""Speicherung und Initialisierung der Partikeldaten."""
+"""Definiert Partikeltypen und initialisiert die Partikeldaten."""
 
 from dataclasses import dataclass
 
@@ -6,6 +6,25 @@ import numpy as np
 from numpy.typing import NDArray
 
 from particle_life_simulation.config import SimulationSettings
+
+
+@dataclass
+class ParticleType:
+    """Beschreibt einen Partikeltyp mit ID, Name und Farbe."""
+
+    id: int
+    name: str
+    color: str
+
+
+PARTICLE_TYPES = (  # Die Position in der Palette muss der Typ-ID entsprechen.
+    ParticleType(0, "A", "red"),
+    ParticleType(1, "B", "green"),
+    ParticleType(2, "C", "blue"),
+    ParticleType(3, "D", "gold"),
+    ParticleType(4, "E", "purple"),
+    ParticleType(5, "F", "cyan"),
+)
 
 
 @dataclass
@@ -20,10 +39,10 @@ class ParticleData:
 def initialize_particles(settings: SimulationSettings) -> ParticleData:
     """Initialisiert alle Partikel anhand der Simulationseinstellungen.
 
-    Parameter:
+    Args:
         settings: Konfiguration der Simulation.
 
-    Rückgabe:
+    Returns:
         Initialisierte Partikeldaten mit Positionen,
         Geschwindigkeiten und Typen.
     """

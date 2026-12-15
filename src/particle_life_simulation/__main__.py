@@ -7,6 +7,7 @@ import time
 import numpy as np
 
 from particle_life_simulation.config import (
+    MIN_PARTICLE_TYPES,
     SimulationSettings,
     create_interaction_matrix,
 )
@@ -17,18 +18,20 @@ from particle_life_simulation.simulation import ParticleSimulation
 def main(continuous: bool = False) -> int:
     """Führt Simulationsschritte ohne Visualisierung aus.
 
-    Parameter:
-        continuous: Aktiviert einen kontinuierlichen Simulationslauf.
+    Args:
+        continuous: Bei True läuft die Simulation bis zum Abbruch.
+            Standardmäßig endet sie nach zehn Schritten.
 
-    Rückgabe:
+    Returns:
         Exit-Code 0 bei erfolgreicher Beendigung.
     """
     seed = 42
+    n_types = MIN_PARTICLE_TYPES
 
     settings = SimulationSettings(
-        n_types=4,
+        n_types=n_types,
         interaction_radius=10.0,
-        interaction_matrix=create_interaction_matrix(4, seed),
+        interaction_matrix=create_interaction_matrix(n_types, seed),
         seed=seed,
         n_particles=100,
         width=100.0,

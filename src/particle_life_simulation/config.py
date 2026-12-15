@@ -1,9 +1,11 @@
-"""Verwaltung der Simulationsparameter und Interaktionsmatrix."""
+"""Verwaltet Simulationsparameter, Interaktionsmatrix und Typfarben."""
 
 from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import NDArray
+
+MIN_PARTICLE_TYPES = 4
 
 
 def create_interaction_matrix(
@@ -11,14 +13,17 @@ def create_interaction_matrix(
 ) -> NDArray[np.float64]:
     """Erstellt eine zufällige Interaktionsmatrix.
 
-    Parameter:
+    Args:
         n_types: Anzahl der Partikeltypen.
         seed: Optionaler Seed für die reproduzierbare Erstellung.
 
-    Rückgabe:
+    Returns:
         Quadratische Interaktionsmatrix mit Werten zwischen -1 und 1.
+
+    Raises:
+        ValueError: Die Mindestanzahl an Partikeltypen wurde unterschritten.
     """
-    if n_types < 4:
+    if n_types < MIN_PARTICLE_TYPES:
         raise ValueError("Mindestens vier Partikeltypen erforderlich.")
 
     rng = np.random.default_rng(seed)
@@ -27,7 +32,7 @@ def create_interaction_matrix(
 
 @dataclass
 class SimulationSettings:
-    """Speichert die zentralen Einstellungen der Simulation."""
+    """Speichert die Simulationsparameter und stellt die Typfarben bereit."""
 
     n_types: int
     interaction_radius: float
@@ -44,13 +49,13 @@ class SimulationSettings:
     def __post_init__(self) -> None:
         """Überprüft die Simulationsparameter und die Interaktionsmatrix.
 
-        Parameter:
-            Keine zusätzlichen Parameter.
+        Returns:
+            None.
 
-        Rückgabe:
-            None. Bei ungültigen Werten wird ValueError ausgelöst.
+        Raises:
+            ValueError: Ein Simulationsparameter oder die Matrix ist ungültig.
         """
-        if self.n_types < 4:
+        if self.n_types < MIN_PARTICLE_TYPES:
             raise ValueError("Mindestens vier Partikeltypen erforderlich.")
 
         if not np.isfinite(self.interaction_radius) or self.interaction_radius <= 0:
@@ -82,3 +87,25 @@ class SimulationSettings:
         # NEU: Zeitschritt validieren
         if not np.isfinite(self.dt) or self.dt <= 0:
             raise ValueError("Der Zeitschritt muss positiv und endlich sein.")
+
+    @property
+    def type_colors(self) -> tuple[str, ...]:
+        """Liest die Farben der verwendeten Partikeltypen aus der Palette.
+
+        Returns:
+            Farbnamen in der Reihenfolge der Typ-IDs.
+
+        Raises:
+            ValueError: Die Palette enthält zu wenige Farben.
+        """
+        # particles.py importiert SimulationSettings bereits beim Laden.
+        from particle_life_simulation.particles import PARTICLE_TYPES
+
+        # Läufe ohne Darstellung brauchen für zusätzliche Typen keine Farben.
+        if self.n_types > len(PARTICLE_TYPES):
+            raise ValueError("Für jeden Partikeltyp muss eine Farbe hinterlegt sein.")
+
+        colors = []
+        for particle_type in PARTICLE_TYPES[: self.n_types]:
+            colors.append(particle_type.color)
+        return tuple(colors)
